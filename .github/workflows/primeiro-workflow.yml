@@ -21,7 +21,7 @@ jobs:
     steps:
       # Escreve a saudação no log da execução.
       - name: Dizer olá
-        run: echo "Olá,Magno e GitHub Actions!"
+        run: echo "Olá,Magno e GitHub Actions!!!!!!!"
 
       # Mostra no log a data e a hora no fuso UTC (-u).
       - name: Mostrar data UTC
