@@ -34,12 +34,3 @@ O arquivo [`.github/workflows/primeiro-workflow.yml`](.github/workflows/primeiro
 Troque a mensagem do primeiro `echo`, faça um novo commit e envie com `git push`. Compare as duas execuções na aba **Actions**. Depois, adicione um terceiro step com `run: pwd` para descobrir o diretório de trabalho do runner.
 
 Próximo assunto: usar `actions/checkout` para acessar os arquivos do projeto e rodar testes automaticamente.
-
-## Agendar pelo Semaphore
-
-O GitHub Actions aceita a execução manual pelo evento `workflow_dispatch`. O agendamento diário fica em uma **Task** do Semaphore, que executa [`.semaphore/trigger-github.yml`](.semaphore/trigger-github.yml). Esse pipeline chama a API do GitHub para iniciar o workflow.
-
-1. Conecte este repositório a um projeto no Semaphore. O arquivo [`.semaphore/semaphore.yml`](.semaphore/semaphore.yml) é o pipeline inicial do projeto.
-2. Crie um token de acesso fino do GitHub para este repositório com permissão **Actions: write**. No Semaphore, em **Project Settings > Secrets**, crie o segredo `github-actions-token` com a variável `GITHUB_ACTIONS_TOKEN` contendo esse token. Não coloque o token nos arquivos do repositório.
-3. Em **Tasks > New task**, escolha a branch `main` e o pipeline `.semaphore/trigger-github.yml`. Ative o agendamento com `43 1 * * *`. O Semaphore interpreta o cron em UTC; **01h43 UTC corresponde a 22h43 de São Paulo no dia anterior**.
-4. Para testar sem esperar o horário, abra a Task e clique em **Run now**. No GitHub, a execução aparecerá com o evento `workflow_dispatch`.
