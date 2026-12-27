@@ -1,0 +1,15 @@
+name: Primeiro workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  saudacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dizer olá
+        run: echo "Olá, GitHub Actions!"
+
+      - name: Mostrar data UTC
+        run: date -u
