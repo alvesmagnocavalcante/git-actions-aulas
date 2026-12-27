@@ -11,6 +11,8 @@ on:
   schedule:
     - cron: '43 22 * * *'
       timezone: 'America/Sao_Paulo'
+    # Temporário: testa o disparo automático a cada cinco minutos.
+    - cron: '*/5 * * * *'
 
 # Cada job reúne steps executados na mesma máquina virtual.
 jobs:
