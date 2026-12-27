@@ -7,8 +7,9 @@ on:
   push:
   # Permite iniciar a execução manualmente pela aba Actions.
   workflow_dispatch:
+  # Executa diariamente às 22h43 no horário de São Paulo.
   schedule:
-    - cron: '48 22 * * *'
+    - cron: '43 22 * * *'
       timezone: 'America/Sao_Paulo'
 
 # Cada job reúne steps executados na mesma máquina virtual.
