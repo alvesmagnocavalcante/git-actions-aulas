@@ -1,15 +1,28 @@
+# Nome mostrado na aba Actions do GitHub.
 name: Primeiro workflow
 
+# Eventos que iniciam este workflow.
 on:
+  # Executa quando um commit é enviado para o repositório.
   push:
+  # Permite iniciar a execução manualmente pela aba Actions.
   workflow_dispatch:
+  schedule:
+    - cron: '43 22 * * *'
+      timezone: 'America/Sao_Paulo'
 
+# Cada job reúne steps executados na mesma máquina virtual.
 jobs:
+  # Identificador deste job, exibido nos detalhes da execução.
   saudacao:
+    # Usa uma máquina virtual Linux fornecida pelo GitHub.
     runs-on: ubuntu-latest
+    # Os steps abaixo são executados em ordem.
     steps:
+      # Escreve a saudação no log da execução.
       - name: Dizer olá
         run: echo "Olá,Magno e GitHub Actions!"
 
+      # Mostra no log a data e a hora no fuso UTC (-u).
       - name: Mostrar data UTC
         run: date -u
