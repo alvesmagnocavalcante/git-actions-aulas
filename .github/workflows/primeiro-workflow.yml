@@ -8,7 +8,7 @@ on:
   # Permite iniciar a execução manualmente pela aba Actions.
   workflow_dispatch:
   schedule:
-    - cron: '44 22 * * *'
+    - cron: '46 22 * * *'
       timezone: 'America/Sao_Paulo'
 
 # Cada job reúne steps executados na mesma máquina virtual.
