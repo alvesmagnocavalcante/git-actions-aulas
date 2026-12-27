@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Dizer olá
-        run: echo "Olá, GitHub Actions!"
+        run: echo "Olá,Magno e GitHub Actions!"
 
       - name: Mostrar data UTC
         run: date -u
