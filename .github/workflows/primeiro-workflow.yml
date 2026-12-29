@@ -1,25 +1,32 @@
-# Nome mostrado na aba Actions do GitHub.
-name: Primeiro workflow
+name: Jobs Paralelo vs Sequencial
+on: [push]
 
-# Eventos que iniciam este workflow.
-on:
-  # Executa quando um commit é enviado para o repositório.
-  push:
-  # Permite iniciar a execução manualmente pela aba Actions.
-  workflow_dispatch:
-
-# Cada job reúne steps executados na mesma máquina virtual.
 jobs:
-  # Identificador deste job, exibido nos detalhes da execução.
-  saudacao:
-    # Usa uma máquina virtual Linux fornecida pelo GitHub.
+  lint:
     runs-on: ubuntu-latest
-    # Os steps abaixo são executados em ordem.
     steps:
-      # Escreve a saudação no log da execução.
-      - name: Dizer olá
-        run: echo "Olá,Magno e GitHub Actions!!!!!!!"
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: echo "Lint OK"
 
-      # Mostra no log a data e a hora no fuso UTC (-u).
-      - name: Mostrar data UTC
-        run: date -u
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        run: echo "Testes OK"
+
+  build:
+    needs: [lint, testes]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: echo "Build executado"
+
+  publicar:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar (simulado)
+        run: echo "Publicação concluída"
