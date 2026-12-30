@@ -1,32 +1,56 @@
 name: Jobs Paralelo vs Sequencial
-on: [push]
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Lint
-        run: echo "Lint OK"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Instalar Ruff e Bandit
+        run: python -m pip install ruff bandit
+      - name: Verificar código e formatação com Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Verificar segurança com Bandit
+        run: bandit -r app
 
   testes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Testes
-        run: echo "Testes OK"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Instalar pytest
+        run: python -m pip install pytest
+      - name: Executar testes
+        run: python -m pytest -q
 
   build:
     needs: [lint, testes]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Build
-        run: echo "Build executado"
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Compilar código Python (exemplo)
+        run: python -m compileall -q app
 
   publicar:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Publicar (simulado)
-        run: echo "Publicação concluída"
+        run: echo "Publicação concluída (simulação)"

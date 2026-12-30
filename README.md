@@ -1,36 +1,29 @@
 # Aprendendo GitHub Actions
 
-O arquivo [`.github/workflows/primeiro-workflow.yml`](.github/workflows/primeiro-workflow.yml) é um exercício inicial. O GitHub executa esse workflow quando você envia um commit (`push`) ou clica em **Run workflow** na aba **Actions** (`workflow_dispatch`).
+Este projeto usa [`.github/workflows/primeiro-workflow.yml`](.github/workflows/primeiro-workflow.yml) para praticar jobs paralelos e dependências:
 
-## Leia o workflow de cima para baixo
+```text
+lint (Ruff + Bandit) ─┐
+                      ├─> build ─> publicar
+testes (pytest) ──────┘
+```
 
-- `name`: nome exibido na aba **Actions**.
-- `on`: eventos que iniciam a execução.
-- `jobs`: grupos de tarefas do workflow.
-- `saudacao`: identificador deste job.
-- `runs-on: ubuntu-latest`: máquina virtual que executa o job.
-- `steps`: comandos executados em ordem dentro do job.
-- `run`: comando de terminal executado no runner.
+O job `lint` usa Ruff para verificar código e formatação e Bandit para procurar padrões de risco no diretório `app/`. O job `testes` usa pytest para executar os testes em `tests/`. Os dois podem começar em paralelo. `build` só executa se ambos passarem e, neste exercício, apenas compila o código Python. `publicar` apenas imprime uma mensagem; não faz deploy.
 
-## Primeiro teste
+O workflow executa em `push`, `pull_request` e manualmente pela aba **Actions**. O script [`scripts/disparar-workflow.sh`](scripts/disparar-workflow.sh) também faz o disparo manual quando `GITHUB_TOKEN` está configurado.
 
-1. Crie um repositório vazio chamado `actions` no GitHub, sem gerar README ou outros arquivos por lá.
-2. Execute os comandos abaixo nesta pasta, substituindo `SEU_USUARIO` pelo seu nome de usuário no GitHub:
+Cada job tem seu próprio runner. Por isso, os jobs que precisam do código fazem checkout do repositório e configuram Python separadamente.
 
-   ```bash
-   git remote add origin https://github.com/SEU_USUARIO/actions.git
-   git add .
-   git commit -m "Meu primeiro workflow"
-   git push -u origin main
-   ```
+## Executar localmente
 
-   Se você criar o repositório com outro nome, ajuste a URL do remoto.
-3. Abra a aba **Actions** do repositório no GitHub e escolha **Primeiro workflow**.
-4. Abra a execução e o job **saudacao**. Expanda os dois steps para ler a saída.
-5. Clique em **Run workflow** para executar manualmente. O botão aparece quando o workflow está na branch padrão do repositório.
+Instale as ferramentas em um ambiente virtual e rode:
 
-## Experimento
+```bash
+python -m pip install ruff bandit pytest
+ruff check .
+ruff format --check .
+bandit -r app
+python -m pytest -q
+```
 
-Troque a mensagem do primeiro `echo`, faça um novo commit e envie com `git push`. Compare as duas execuções na aba **Actions**. Depois, adicione um terceiro step com `run: pwd` para descobrir o diretório de trabalho do runner.
-
-Próximo assunto: usar `actions/checkout` para acessar os arquivos do projeto e rodar testes automaticamente.
+Para praticar, altere `app/saudacao.py` e observe qual job falha na aba **Actions**. Depois corrija o código e envie outro commit.
